@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 10
     env:
       ACCEPTANCE_REPOSITORY: pret-outils-acceptation
-      ACCEPTANCE_COMMIT: "406cb5aebb0396aeccee19cdf9e7e6ddeb637403"
+      ACCEPTANCE_COMMIT: "aae1891ea1b7cef5c8236943ae882d7844089868"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
