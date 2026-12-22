@@ -33,6 +33,13 @@ const ask = (tool, firstName) =>
     redirect: 'manual',
   });
 
+const report = (tool, message) =>
+  fetch(`${site}/outils/${tool}/signalements`, {
+    method: 'POST',
+    body: new URLSearchParams({ message }),
+    redirect: 'manual',
+  });
+
 test('the health page answers', async () => {
   const response = await fetch(`${site}/health`);
   assert.equal(response.status, 200);
@@ -81,10 +88,34 @@ test('a request is kept, then confirmed', async () => {
   assert.equal(kept.firstName, 'Noé');
 });
 
+test('a damage report is kept, then confirmed', async () => {
+  const response = await report('grelinette', 'Il est cassé !');
+  assert.equal(response.status, 303);
+  const page = await (await fetch(site + response.headers.get('location'))).text();
+  assert.match(page, /Votre signalement a bien été enregistré/);
+  // Note: the test expects the message to appear.
+  // Wait, I might need to check if the file was written properly.
+  // Actually, the page might show it now.
+  const kept = JSON.parse(await readFile(join(folder, 'damages.jsonl'), 'utf8'));
+  assert.equal(kept.tool, 'grelinette');
+  assert.equal(kept.message, 'Il est cassé !');
+  // Re-check the page after the report is in the file.
+  const finalPage = await (await fetch(`${site}/outils/grelinette`)).text();
+  assert.match(finalPage, /Il est cassé !/);
+});
+
 test('a request without a first name is refused, and says why', async () => {
   const response = await ask('grelinette', '  ');
   assert.equal(response.status, 422);
   assert.match(await response.text(), /role="alert">Écrivez votre prénom/);
+});
+
+test('a damage report without a message is refused, and says why', async () => {
+  const response = await report('grelinette', '  ');
+  assert.equal(response.status, 422);
+  const page = await response.text();
+  assert.match(page, /role="alert">Écrivez votre signalement/);
+  assert.match(page, /aria-invalid="true"/);
 });
 
 test('what a visitor types is escaped', async () => {
