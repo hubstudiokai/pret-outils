@@ -6,6 +6,9 @@ import express from 'express';
 
 import { amount, date } from './format.js';
 
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 
 /** Return the site, for the list of `tools` and the store of `requests`. */
@@ -50,11 +53,26 @@ export function createApp({ tools, requests }) {
     next(request.tool ? undefined : 'route');
   });
 
-  app.get('/outils/:tool', (request, response) => {
+  app.get('/outils/:tool', async (request, response) => {
+    const dataPath = join(requests.folder, 'damages.jsonl');
+    let damages = [];
+    try {
+      const content = await readFile(dataPath, 'utf8');
+      damages = content
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .map((line) => JSON.parse(line))
+        .filter((damage) => damage.tool === request.tool.id);
+    } catch {
+      // Pas de signalements.
+    }
     response.render('tool', {
       title: request.tool.name,
       tool: request.tool,
       sent: request.query.demande === 'envoyee',
+      reported: request.query.signalement === 'envoye',
+      damages,
       firstName: '',
       error: null,
     });
@@ -64,10 +82,26 @@ export function createApp({ tools, requests }) {
     const { tool } = request;
     const firstName = String(request.body?.firstName ?? '').trim();
     if (firstName === '' || firstName.length > 60) {
+      const dataPath = join(requests.folder, 'damages.jsonl');
+      let damages = [];
+      try {
+        const content = await readFile(dataPath, 'utf8');
+        damages = content
+          .trim()
+          .split('\n')
+          .filter(Boolean)
+          .map((line) => JSON.parse(line))
+          .filter((damage) => damage.tool === tool.id);
+      } catch {
+        // Pas de signalements.
+      }
+
       response.status(422).render('tool', {
         title: tool.name,
         tool,
         sent: false,
+        reported: false,
+        damages,
         firstName,
         error: 'Écrivez votre prénom, en 60 caractères au plus.',
       });
@@ -75,6 +109,39 @@ export function createApp({ tools, requests }) {
     }
     await requests.add({ tool: tool.id, firstName });
     response.redirect(303, `/outils/${tool.id}?demande=envoyee`);
+  });
+
+  app.post('/outils/:tool/signalements', async (request, response) => {
+    const { tool } = request;
+    const message = String(request.body?.message ?? '').trim();
+    if (message === '' || message.length > 200) {
+      const dataPath = join(requests.folder, 'damages.jsonl');
+      let damages = [];
+      try {
+        const content = await readFile(dataPath, 'utf8');
+        damages = content
+          .trim()
+          .split('\n')
+          .filter(Boolean)
+          .map((line) => JSON.parse(line))
+          .filter((damage) => damage.tool === tool.id);
+      } catch {
+        // Pas de signalements.
+      }
+
+      response.status(422).render('tool', {
+        title: tool.name,
+        tool,
+        sent: false,
+        reported: false,
+        damages,
+        firstName: '',
+        error: 'Écrivez votre signalement, en 200 caractères au plus.',
+      });
+      return;
+    }
+    await requests.report({ tool: tool.id, message });
+    response.redirect(303, `/outils/${tool.id}?signalement=envoye`);
   });
 
   app.use((request, response) => {

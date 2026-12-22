@@ -23,5 +23,28 @@
           <button type="submit">Envoyer la demande</button>
         </form>
       </section>
+
+      <section aria-labelledby="damage-title">
+        <h2 id="damage-title">Signaler un problème ou un dommage</h2>
+        <% if (reported) { %>
+        <p role="status">Votre signalement a bien été enregistré. Merci !</p>
+        <% } %>
+        <% if (damages && damages.length > 0) { %>
+        <h3>Signalements précédents</h3>
+        <ul>
+          <% for (const damage of damages) { %>
+          <li>
+            <time datetime="<%= damage.at %>"><%= date(damage.at) %></time> : <%= damage.message %>
+          </li>
+          <% } %>
+        </ul>
+        <% } %>
+        <form method="post" action="/outils/<%= tool.id %>/signalements">
+          <label for="damage-message">Message</label>
+          <textarea id="damage-message" name="message" rows="3" required></textarea>
+          <button type="submit">Envoyer le signalement</button>
+        </form>
+      </section>
+
       <p><a href="/">Voir tous les outils</a></p>
 <%- include('partials/bottom') %>
