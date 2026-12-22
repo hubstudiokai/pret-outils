@@ -50,7 +50,13 @@ test('the home page lists the tools, their deposit and their state', async () =>
 test('the home page allows searching for a tool', async () => {
   const page = await (await fetch(`${site}/?q=perceuse`)).text();
   assert.match(page, /Perceuse-visseuse/);
+  assert.match(page, /1 outil trouvé/);
   assert.doesNotMatch(page, /Grelinette/);
+});
+
+test('the home page allows searching for a tool ignoring accents', async () => {
+  const page = await (await fetch(`${site}/?q=echelle`)).text();
+  assert.match(page, /Échelle double/);
 });
 
 test('a tool has its own page', async () => {
