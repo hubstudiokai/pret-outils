@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import express from 'express';
 
-import { amount } from './format.js';
+import { amount, date } from './format.js';
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -15,6 +15,7 @@ export function createApp({ tools, requests }) {
   app.set('view engine', 'ejs');
   app.set('views', here('../views'));
   app.locals.amount = amount;
+  app.locals.date = date;
 
   app.use((request, response, next) => {
     response.set('X-Content-Type-Options', 'nosniff');
