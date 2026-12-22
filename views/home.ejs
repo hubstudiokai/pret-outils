@@ -16,7 +16,7 @@
           <h2><a href="/outils/<%= tool.id %>"><%= tool.name %></a></h2>
           <p><%= tool.category %></p>
           <p>Caution&nbsp;: <%= amount(tool.deposit) %></p>
-          <p><%= tool.dueBack ? 'Emprunté' : 'Disponible' %></p>
+          <p><%= tool.dueBack ? 'Emprunté, retour le ' + new Date(tool.dueBack).toLocaleDateString('fr-FR') : 'Disponible' %></p>
         </li>
         <% } %>
       </ul>
