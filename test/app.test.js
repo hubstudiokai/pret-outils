@@ -110,6 +110,14 @@ test('a request without a first name is refused, and says why', async () => {
   assert.match(await response.text(), /role="alert">Écrivez votre prénom/);
 });
 
+test('a damage report without a message is refused, and says why', async () => {
+  const response = await report('grelinette', '  ');
+  assert.equal(response.status, 422);
+  const page = await response.text();
+  assert.match(page, /role="alert">Écrivez votre signalement/);
+  assert.match(page, /aria-invalid="true"/);
+});
+
 test('what a visitor types is escaped', async () => {
   const page = await (await ask('grelinette', `<b>${'x'.repeat(60)}</b>`)).text();
   assert.doesNotMatch(page, /<b>/);

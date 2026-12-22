@@ -40,8 +40,13 @@
         </ul>
         <% } %>
         <form method="post" action="/outils/<%= tool.id %>/signalements">
+          <% if (error) { %>
+          <p id="damage-message-error" class="error" role="alert"><%= error %></p>
+          <% } %>
           <label for="damage-message">Message</label>
-          <textarea id="damage-message" name="message" rows="3" required></textarea>
+          <p id="damage-message-description">200 caractères au plus.</p>
+          <textarea id="damage-message" name="message" rows="3" required
+            <% if (error) { %>aria-invalid="true" aria-describedby="damage-message-error"<% } else { %>aria-describedby="damage-message-description"<% } %>><%= typeof message !== 'undefined' ? message : '' %></textarea>
           <button type="submit">Envoyer le signalement</button>
         </form>
       </section>

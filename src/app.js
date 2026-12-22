@@ -74,6 +74,7 @@ export function createApp({ tools, requests }) {
       reported: request.query.signalement === 'envoye',
       damages,
       firstName: '',
+      message: '',
       error: null,
     });
   });
@@ -103,6 +104,7 @@ export function createApp({ tools, requests }) {
         reported: false,
         damages,
         firstName,
+        message: '',
         error: 'Écrivez votre prénom, en 60 caractères au plus.',
       });
       return;
@@ -136,6 +138,7 @@ export function createApp({ tools, requests }) {
         reported: false,
         damages,
         firstName: '',
+        message,
         error: 'Écrivez votre signalement, en 200 caractères au plus.',
       });
       return;
