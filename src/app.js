@@ -29,7 +29,11 @@ export function createApp({ tools, requests }) {
   });
 
   app.get('/', (request, response) => {
-    response.render('home', { title: 'Nos outils', tools });
+    const q = request.query.q?.toLowerCase();
+    const filteredTools = q
+      ? tools.filter((tool) => tool.name.toLowerCase().includes(q))
+      : tools;
+    response.render('home', { title: 'Nos outils', tools: filteredTools, q });
   });
 
   app.get('/infos', (request, response) => {
