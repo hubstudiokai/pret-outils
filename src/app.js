@@ -29,7 +29,15 @@ export function createApp({ tools, requests }) {
   });
 
   app.get('/', (request, response) => {
-    response.render('home', { title: 'Nos outils', tools });
+    const q = request.query.q;
+    const normalizedQ = q ? q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') : undefined;
+    const filteredTools = normalizedQ
+      ? tools.filter((tool) => {
+          const normalizedName = tool.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          return normalizedName.includes(normalizedQ);
+        })
+      : tools;
+    response.render('home', { title: 'Nos outils', tools: filteredTools, q });
   });
 
   app.get('/infos', (request, response) => {
