@@ -1,0 +1,16 @@
+version: 1
+environment: .devcontainer/devcontainer.json
+services: []
+components:
+- build: npm run lint
+  lint: npm run lint
+  name: pret-outils
+  path: .
+  preview:
+    healthPath: /health
+    port: 3000
+    reload: self
+    type: web
+  setup: npm ci
+  start: npm run dev
+  test: npm test

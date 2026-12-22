@@ -1,0 +1,5 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24@sha256:56a7d5570b644ed88c4ab3529f46bd662d656ebe9e73de06076af91a75fa8f3e",
+  "remoteUser": "node",
+  "postCreateCommand": "(cd . && npm ci\n)"
+}
