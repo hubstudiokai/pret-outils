@@ -44,9 +44,9 @@
           <p id="damage-message-error" class="error" role="alert"><%= error %></p>
           <% } %>
           <label for="damage-message">Message</label>
-          <p id="damage-message-description">200 caractères au plus.</p>
+          <p id="damage-message-description">300 caractères au plus.</p>
           <textarea id="damage-message" name="message" rows="3" required
-            <% if (error) { %>aria-invalid="true" aria-describedby="damage-message-error"<% } else { %>aria-describedby="damage-message-description"<% } %>><%= typeof message !== 'undefined' ? message : '' %></textarea>
+            <% if (error) { %>aria-invalid="true" aria-describedby="damage-message-error damage-message-description"<% } else { %>aria-describedby="damage-message-description"<% } %>><%= typeof message !== 'undefined' ? message : '' %></textarea>
           <button type="submit">Envoyer le signalement</button>
         </form>
       </section>

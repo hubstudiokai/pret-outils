@@ -116,7 +116,7 @@ export function createApp({ tools, requests }) {
   app.post('/outils/:tool/signalements', async (request, response) => {
     const { tool } = request;
     const message = String(request.body?.message ?? '').trim();
-    if (message === '' || message.length > 200) {
+    if (message === '' || message.length > 300) {
       const dataPath = join(requests.folder, 'damages.jsonl');
       let damages = [];
       try {
@@ -139,7 +139,7 @@ export function createApp({ tools, requests }) {
         damages,
         firstName: '',
         message,
-        error: 'Écrivez votre signalement, en 200 caractères au plus.',
+        error: 'Écrivez votre signalement, en 300 caractères au plus.',
       });
       return;
     }
