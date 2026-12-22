@@ -14,14 +14,43 @@
         <p role="status">Votre demande est notée. Passez à l’accueil pour retirer l’outil.</p>
         <% } %>
         <form method="post" action="/outils/<%= tool.id %>/demandes">
-          <% if (error) { %>
+          <% if (error && errorType === 'demande') { %>
           <p id="first-name-error" class="error" role="alert"><%= error %></p>
           <% } %>
           <label for="first-name">Votre prénom</label>
           <input id="first-name" name="firstName" autocomplete="given-name" value="<%= firstName %>"
-            <% if (error) { %>aria-invalid="true" aria-describedby="first-name-error"<% } %>>
+            <% if (error && errorType === 'demande') { %>aria-invalid="true" aria-describedby="first-name-error"<% } %>>
           <button type="submit">Envoyer la demande</button>
         </form>
       </section>
+
+      <section aria-labelledby="damage-title">
+        <h2 id="damage-title">Signaler un problème ou un dommage</h2>
+        <% if (reported) { %>
+        <p role="status">Votre signalement a bien été enregistré. Merci !</p>
+        <% } %>
+        <% if (damages && damages.length > 0) { %>
+        <h3>Signalements précédents</h3>
+        <ul>
+          <% for (const damage of damages) { %>
+          <li>
+            <time datetime="<%= damage.at %>"><%= date(damage.at) %></time> : <%= damage.message %>
+          </li>
+          <% } %>
+        </ul>
+        <% } %>
+        <form method="post" action="/outils/<%= tool.id %>/signalements">
+          <% if (error && errorType === 'signalement') { %>
+          <p id="damage-message-error" class="error" role="alert"><%= error %></p>
+          <% } %>
+          <label for="damage-message">Message</label>
+          <p id="damage-message-description">300 caractères au plus.</p>
+          <textarea id="damage-message" name="message" rows="3" required
+            aria-describedby="<%= (error && errorType === 'signalement') ? 'damage-message-error ' : '' %>damage-message-description"
+            <% if (error && errorType === 'signalement') { %>aria-invalid="true"<% } %>><%= typeof message !== 'undefined' ? message : '' %></textarea>
+          <button type="submit">Envoyer le signalement</button>
+        </form>
+      </section>
+
       <p><a href="/">Voir tous les outils</a></p>
 <%- include('partials/bottom') %>

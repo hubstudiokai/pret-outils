@@ -14,4 +14,11 @@ export class RequestStore {
     const line = JSON.stringify({ ...request, at: new Date().toISOString() });
     await appendFile(join(this.folder, 'requests.jsonl'), `${line}\n`, 'utf8');
   }
+
+  /** Keep one damage report, with the time it came. */
+  async report(damage) {
+    await mkdir(this.folder, { recursive: true });
+    const line = JSON.stringify({ ...damage, at: new Date().toISOString() });
+    await appendFile(join(this.folder, 'damages.jsonl'), `${line}\n`, 'utf8');
+  }
 }
