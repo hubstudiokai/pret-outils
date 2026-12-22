@@ -76,6 +76,7 @@ export function createApp({ tools, requests }) {
       firstName: '',
       message: '',
       error: null,
+      errorType: null,
     });
   });
 
@@ -106,6 +107,7 @@ export function createApp({ tools, requests }) {
         firstName,
         message: '',
         error: 'Écrivez votre prénom, en 60 caractères au plus.',
+        errorType: 'demande',
       });
       return;
     }
@@ -140,6 +142,7 @@ export function createApp({ tools, requests }) {
         firstName: '',
         message,
         error: 'Écrivez votre signalement, en 300 caractères au plus.',
+        errorType: 'signalement',
       });
       return;
     }
