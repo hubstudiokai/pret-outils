@@ -1,5 +1,15 @@
 <%- include('partials/top') %>
       <p>Empruntez un outil pour une semaine, contre une caution rendue au retour.</p>
+      <form action="/" method="GET" class="search">
+        <label for="q">Rechercher un outil</label>
+        <input type="search" id="q" name="q" value="<%= q || '' %>" placeholder="Nom de l'outil...">
+        <button type="submit">Chercher</button>
+      </form>
+      <% if (q !== undefined) { %>
+        <p role="status">
+          <%= tools.length %> outil<%= tools.length > 1 ? 's' : '' %> trouvé<%= tools.length > 1 ? 's' : '' %>
+        </p>
+      <% } %>
       <ul class="tools">
         <% for (const tool of tools) { %>
         <li>
