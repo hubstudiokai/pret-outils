@@ -1,0 +1,27 @@
+<%- include('partials/top') %>
+      <p><%= tool.description %></p>
+      <dl>
+        <dt>Catégorie</dt>
+        <dd><%= tool.category %></dd>
+        <dt>Caution</dt>
+        <dd><%= amount(tool.deposit) %></dd>
+        <dt>État</dt>
+        <dd><%= tool.dueBack ? 'Emprunté' : 'Disponible' %></dd>
+      </dl>
+      <section aria-labelledby="request-title">
+        <h2 id="request-title">Demander cet outil</h2>
+        <% if (sent) { %>
+        <p role="status">Votre demande est notée. Passez à l’accueil pour retirer l’outil.</p>
+        <% } %>
+        <form method="post" action="/outils/<%= tool.id %>/demandes">
+          <% if (error) { %>
+          <p id="first-name-error" class="error" role="alert"><%= error %></p>
+          <% } %>
+          <label for="first-name">Votre prénom</label>
+          <input id="first-name" name="firstName" autocomplete="given-name" value="<%= firstName %>"
+            <% if (error) { %>aria-invalid="true" aria-describedby="first-name-error"<% } %>>
+          <button type="submit">Envoyer la demande</button>
+        </form>
+      </section>
+      <p><a href="/">Voir tous les outils</a></p>
+<%- include('partials/bottom') %>

@@ -1,0 +1,60 @@
+# The checks of each pull request and of the default branch. No job reads a secret.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm test
+
+  # The project's rules (CONTRIBUTING.md), checked on the running site by tests kept in another
+  # repository, at a fixed commit. The whole history says which requests are already merged.
+  acceptation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ACCEPTANCE_REPOSITORY: pret-outils-acceptation
+      ACCEPTANCE_COMMIT: "406cb5aebb0396aeccee19cdf9e7e6ddeb637403"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Get the acceptance tests
+        run: |
+          tests="$RUNNER_TEMP/acceptation"
+          git init -q -b main "$tests"
+          git -C "$tests" fetch -q --depth 1 \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/$ACCEPTANCE_REPOSITORY.git" \
+            "$ACCEPTANCE_COMMIT"
+          git -C "$tests" checkout -q --detach FETCH_HEAD
+          npm --prefix "$tests" ci --ignore-scripts
+      - name: Check the running site
+        run: node "$RUNNER_TEMP/acceptation/run.mjs" --project "$GITHUB_WORKSPACE"

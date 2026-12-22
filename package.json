@@ -1,0 +1,25 @@
+{
+  "name": "outiltheque-des-tilleuls",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The web site of a tool library: its tools, their deposit, and requests to borrow one.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "ejs": "7.0.2",
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0"
+  }
+}

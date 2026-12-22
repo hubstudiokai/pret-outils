@@ -1,0 +1,13 @@
+<%- include('partials/top') %>
+      <p>Empruntez un outil pour une semaine, contre une caution rendue au retour.</p>
+      <ul class="tools">
+        <% for (const tool of tools) { %>
+        <li>
+          <h2><a href="/outils/<%= tool.id %>"><%= tool.name %></a></h2>
+          <p><%= tool.category %></p>
+          <p>Caution&nbsp;: <%= amount(tool.deposit) %></p>
+          <p><%= tool.dueBack ? 'Emprunté' : 'Disponible' %></p>
+        </li>
+        <% } %>
+      </ul>
+<%- include('partials/bottom') %>

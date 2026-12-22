@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --ink: #1f2a24;
+  --soft: #f3f6f1;
+  --line: #c3cdc2;
+  --link: #1d5c3a;
+  --error: #9b1c1c;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1rem;
+  color: var(--ink);
+  background: #fff;
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+}
+
+nav a {
+  margin-right: 1rem;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tools li {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--soft);
+}
+
+.tools h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.tools p {
+  margin: 0.25rem 0 0;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0 0 0.5rem;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+}
+
+input,
+textarea,
+select,
+button {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid #6b776d;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+button {
+  color: #fff;
+  background: var(--link);
+  cursor: pointer;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 700;
+}
+
+footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}

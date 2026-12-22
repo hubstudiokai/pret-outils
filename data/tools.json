@@ -1,0 +1,82 @@
+[
+  {
+    "id": "perceuse-visseuse",
+    "name": "Perceuse-visseuse",
+    "category": "Bricolage",
+    "description": "Sans fil, avec deux batteries et un coffret de mèches pour le bois et le métal.",
+    "deposit": 5000,
+    "dueBack": null
+  },
+  {
+    "id": "scie-sauteuse",
+    "name": "Scie sauteuse",
+    "category": "Bricolage",
+    "description": "Pour les découpes courbes dans le bois, jusqu’à six centimètres d’épaisseur.",
+    "deposit": 4000,
+    "dueBack": "2027-01-16"
+  },
+  {
+    "id": "echelle-double",
+    "name": "Échelle double",
+    "category": "Bricolage",
+    "description": "En aluminium, deux fois huit barreaux. Prévoyez une voiture assez longue.",
+    "deposit": 6000,
+    "dueBack": null
+  },
+  {
+    "id": "ponceuse-excentrique",
+    "name": "Ponceuse excentrique",
+    "category": "Bricolage",
+    "description": "Pour les meubles et les portes. Les disques abrasifs sont à votre charge.",
+    "deposit": 3500,
+    "dueBack": null
+  },
+  {
+    "id": "taille-haie",
+    "name": "Taille-haie électrique",
+    "category": "Jardin",
+    "description": "Lame de cinquante centimètres, avec une rallonge de vingt mètres.",
+    "deposit": 4500,
+    "dueBack": "2027-01-09"
+  },
+  {
+    "id": "broyeur-vegetaux",
+    "name": "Broyeur de végétaux",
+    "category": "Jardin",
+    "description": "Réduit les branches en copeaux, jusqu’à quatre centimètres de diamètre.",
+    "deposit": 12000,
+    "dueBack": null
+  },
+  {
+    "id": "grelinette",
+    "name": "Grelinette",
+    "category": "Jardin",
+    "description": "Pour ameublir la terre sans la retourner. Cinq dents.",
+    "deposit": 2500,
+    "dueBack": null
+  },
+  {
+    "id": "machine-a-coudre",
+    "name": "Machine à coudre",
+    "category": "Maison",
+    "description": "Douze points, une pédale et un jeu de canettes. La notice est dans la housse.",
+    "deposit": 7000,
+    "dueBack": "2027-02-01"
+  },
+  {
+    "id": "nettoyeur-vapeur",
+    "name": "Nettoyeur vapeur",
+    "category": "Maison",
+    "description": "Pour les sols, les vitres et les joints, sans produit.",
+    "deposit": 3000,
+    "dueBack": null
+  },
+  {
+    "id": "appareil-raclette",
+    "name": "Appareil à raclette",
+    "category": "Maison",
+    "description": "Pour dix personnes. Rendez-le propre, s’il vous plaît.",
+    "deposit": 1250,
+    "dueBack": null
+  }
+]
